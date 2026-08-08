@@ -280,6 +280,43 @@ body {
     filter 0.8s ease;
   filter: grayscale(1) contrast(1.05) brightness(0.82);
 }
+/* ---------- hero on-load cinematic zoom ---------- */
+.hero-media {
+  animation: kq-hero-zoom 2.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes kq-hero-zoom {
+  from {
+    transform: scale(1.07);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* ---------- editorial marquee ---------- */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: kq-marquee 46s linear infinite;
+}
+
+@keyframes kq-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- lenis smooth scroll ---------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
 
 .coach-card:hover .coach-media img {
   transform: scale(1.045);

@@ -21,7 +21,7 @@ export const Process = () => {
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal>
           <p className="kq-kicker mb-8" data-testid="process-label">
-            The Method
+            04 — The Method
           </p>
           <h2
             className="font-display max-w-3xl text-4xl font-semibold leading-[1.06] tracking-tight sm:text-5xl"

@@ -39,7 +39,7 @@ export const Disciplines = () => (
     <div className="mx-auto max-w-7xl px-6 lg:px-10">
       <Reveal>
         <p className="kq-kicker mb-8" data-testid="disciplines-label">
-          How We Train
+          02 — How We Train
         </p>
         <h2
           className="font-display max-w-3xl text-4xl font-semibold leading-[1.06] tracking-tight sm:text-5xl"

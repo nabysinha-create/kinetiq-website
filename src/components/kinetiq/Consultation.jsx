@@ -31,7 +31,7 @@ export const Consultation = () => {
             >
               <div>
                 <p className="kq-kicker mb-8" data-testid="consultation-label">
-                  Start Here
+                  07 — Start Here
                 </p>
                 <h2
                   className="font-display text-3xl font-semibold leading-[1.08] tracking-tight sm:text-4xl lg:text-5xl"

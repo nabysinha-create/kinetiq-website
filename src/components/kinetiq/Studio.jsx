@@ -61,10 +61,11 @@ export const Studio = () => {
           </div>
 
           {/* overlapping dark-glass text panel */}
-          <Reveal className="relative z-10 -mt-24 px-1 md:absolute md:left-0 md:top-1/2 md:mt-0 md:w-[46%] md:-translate-y-1/2 md:px-0">
+          <div className="relative z-10 -mt-24 px-1 md:absolute md:left-0 md:top-1/2 md:mt-0 md:w-[46%] md:-translate-y-1/2 md:px-0">
+            <Reveal>
             <div className="kq-glass rounded-2xl p-9 md:p-12" data-testid="studio-panel">
               <p className="kq-kicker mb-7" data-testid="studio-label">
-                The Studio
+                03 — The Studio
               </p>
               <h2
                 className="font-display text-3xl font-semibold leading-[1.08] tracking-tight sm:text-4xl"
@@ -78,7 +79,8 @@ export const Studio = () => {
                 A training environment designed around one client at a time.
               </p>
             </div>
-          </Reveal>
+            </Reveal>
+          </div>
         </div>
       </div>
     </section>

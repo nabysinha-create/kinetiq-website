@@ -1,67 +1,70 @@
-# KINETIQ — Private Performance Studio
+# Getting Started with Create React App
 
-A single-page, cinematic luxury performance-training website. Built with React 19, Tailwind CSS and craco (Create React App). Frontend-only — no backend, no database, no authentication.
+This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
-## Prerequisites
+## Available Scripts
 
-- Node.js 18+ and Yarn 1.x
+In the project directory, you can run:
 
-## Install dependencies
+### `npm start`
 
-```bash
-yarn install
-```
+Runs the app in the development mode.\
+Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
 
-## Run locally (development)
+The page will reload when you make changes.\
+You may also see any lint errors in the console.
 
-```bash
-yarn start
-```
+### `npm test`
 
-Opens at http://localhost:3000
+Launches the test runner in the interactive watch mode.\
+See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
 
-## Build for production
+### `npm run build`
 
-```bash
-yarn build
-```
+Builds the app for production to the `build` folder.\
+It correctly bundles React in production mode and optimizes the build for the best performance.
 
-Outputs an optimized static build to the `build/` directory.
+The build is minified and the filenames include the hashes.\
+Your app is ready to be deployed!
 
-## Deploy to Vercel
+See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
 
-1. Import this repository in Vercel.
-2. Use these settings (Vercel auto-detects them):
-   - Framework preset: **Create React App**
-   - Install command: `yarn install`
-   - Build command: `yarn build`
-   - Output directory: `build`
-3. Deploy.
+### `npm run eject`
 
-**Environment variables: none required.** The site runs fully static. (If a build ever fails on lint warnings under Vercel's `CI=true`, add an environment variable `CI=false` in the Vercel project settings.)
+**Note: this is a one-way operation. Once you `eject`, you can't go back!**
 
-## Brand assets
+If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
 
-All brand assets are committed inside `public/assets/`:
+Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
 
-- `kinetiq-logo.png` — official transparent KINETIQ logo
-- `kinetiq-hero.mp4` — full 23-second cinematic hero video (primary, H.264)
-- `kinetiq-hero.webm` — identical 23-second sequence (VP9 fallback for browsers without H.264)
-- `hero-poster.jpg` — static hero frame (mobile / poster)
-- `discipline-*.jpg`, `overhead-lift.jpg`, `dumbbell-row.jpg`, `pair-training.jpg` — photography
+You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
 
-Nothing needs to be added after cloning — the site is complete as committed.
+## Learn More
 
-## Project structure
+You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
 
-```
-public/assets/        brand + media assets (served at /assets/...)
-src/components/kinetiq/  all page sections (Nav, Hero, Philosophy, Disciplines,
-                         Studio, Process, Coaches, Access, Consultation, Footer, ...)
-src/index.css         design system (brand tokens, glass, motion, reduced-motion)
-craco.config.js       build configuration (webpack alias @ -> src)
-```
+To learn React, check out the [React documentation](https://reactjs.org/).
 
-## Placeholder content
+### Code Splitting
 
-Contact details (WhatsApp number, email, location, social handles) and coach profiles are intentional placeholders, marked with `PLACEHOLDER` comments in `src/components/kinetiq/links.js`, `Footer.jsx`, `Coaches.jsx` and `Consultation.jsx`. Replace with real business details before going live. The consultation form is front-end only (no data is transmitted).
+This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+
+### Analyzing the Bundle Size
+
+This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+
+### Making a Progressive Web App
+
+This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+
+### Advanced Configuration
+
+This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+
+### Deployment
+
+This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+
+### `npm run build` fails to minify
+
+This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)

@@ -19,7 +19,7 @@ export const Philosophy = () => (
     <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
       <Reveal>
         <p className="kq-kicker mb-8" data-testid="philosophy-label">
-          The KINETIQ Philosophy
+          01 — The KINETIQ Philosophy
         </p>
       </Reveal>
       <Reveal delay={120}>

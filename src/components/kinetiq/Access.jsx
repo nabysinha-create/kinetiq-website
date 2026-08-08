@@ -18,7 +18,7 @@ export const Access = () => (
             data-testid="access-panel"
           >
             <p className="kq-kicker mb-8" data-testid="access-label">
-              Private Access
+              06 — Private Access
             </p>
             <h2
               className="font-display text-3xl font-semibold leading-[1.08] tracking-tight sm:text-4xl lg:text-5xl"
