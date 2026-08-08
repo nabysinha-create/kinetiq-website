@@ -1,0 +1,383 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --kq-deep: #05070b;
+  --kq-black: #0a0a0c;
+  --kq-blueblack: #0c1118;
+  --kq-panel: #12141a;
+  --kq-navy: #123b63;
+  --kq-text: #edeff2;
+  --kq-blue: #2fa9e0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--kq-deep);
+  color: var(--kq-text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+}
+
+::selection {
+  background: rgba(47, 169, 224, 0.28);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--kq-blue);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@layer base {
+  [data-debug-wrapper="true"] {
+    display: contents !important;
+  }
+}
+
+@layer components {
+  .kq-kicker {
+    @apply text-xs font-medium uppercase;
+    letter-spacing: 0.38em;
+    color: var(--kq-blue);
+  }
+
+  .kq-glass {
+    background: linear-gradient(
+      155deg,
+      rgba(18, 20, 26, 0.78),
+      rgba(12, 17, 24, 0.6)
+    );
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(148, 190, 220, 0.14);
+    box-shadow:
+      inset 0 1px 0 rgba(237, 239, 242, 0.05),
+      inset 0 0 0 1px rgba(47, 169, 224, 0.03),
+      0 32px 64px -32px rgba(0, 0, 0, 0.85);
+  }
+
+  .kq-btn {
+    @apply inline-flex items-center justify-center gap-3 rounded-full text-sm font-medium;
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.35s ease,
+      border-color 0.35s ease,
+      box-shadow 0.35s ease;
+    will-change: transform;
+  }
+
+  .kq-btn:hover {
+    transform: scale(1.02);
+  }
+
+  .kq-btn-primary {
+    background: rgba(47, 169, 224, 0.1);
+    border: 1px solid rgba(47, 169, 224, 0.55);
+    color: var(--kq-text);
+    box-shadow:
+      0 0 0 1px rgba(47, 169, 224, 0.08),
+      0 0 28px rgba(47, 169, 224, 0.14);
+  }
+
+  .kq-btn-primary:hover {
+    background: rgba(47, 169, 224, 0.18);
+    box-shadow:
+      0 0 0 1px rgba(47, 169, 224, 0.16),
+      0 0 40px rgba(47, 169, 224, 0.22);
+  }
+
+  .kq-btn-ghost {
+    border: 1px solid rgba(237, 239, 242, 0.18);
+    color: var(--kq-text);
+    background: rgba(237, 239, 242, 0.02);
+  }
+
+  .kq-btn-ghost:hover {
+    border-color: rgba(237, 239, 242, 0.38);
+    background: rgba(237, 239, 242, 0.05);
+  }
+}
+
+/* ---------- film grain ---------- */
+.kq-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+/* ---------- scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- discipline cards ---------- */
+.disc-card {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s ease;
+}
+
+.disc-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(47, 169, 224, 0.08),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.disc-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 42%,
+    rgba(237, 239, 242, 0.07) 50%,
+    transparent 58%
+  );
+  transform: translateX(-160%);
+  pointer-events: none;
+}
+
+.disc-card:hover {
+  border-color: rgba(47, 169, 224, 0.45);
+}
+
+.disc-card:hover::before {
+  opacity: 1;
+}
+
+.disc-card:hover::after {
+  transform: translateX(160%);
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.disc-line {
+  height: 1px;
+  width: 0;
+  background: var(--kq-blue);
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.disc-card:hover .disc-line {
+  width: 2.75rem;
+}
+
+/* ---------- process line draw ---------- */
+.process-line-h {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+}
+
+.process-line-v {
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+}
+
+.is-inview .process-line-h,
+.is-inview .process-line-v {
+  transform: none;
+}
+
+.is-inview .process-stage {
+  opacity: 1;
+  transform: none;
+}
+
+.process-stage {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.is-inview .process-stage:nth-child(2) {
+  transition-delay: 0.35s;
+}
+
+.is-inview .process-stage:nth-child(3) {
+  transition-delay: 0.7s;
+}
+
+.is-inview .process-stage:nth-child(4) {
+  transition-delay: 1.05s;
+}
+
+/* ---------- hero scroll indicator ---------- */
+@keyframes kq-scroll-dot {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(26px);
+    opacity: 0;
+  }
+}
+
+.scroll-dot {
+  animation: kq-scroll-dot 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* ---------- metallic edge panel ---------- */
+.metallic-edge {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(237, 239, 242, 0.22),
+    rgba(47, 169, 224, 0.34) 32%,
+    rgba(237, 239, 242, 0.05) 62%,
+    rgba(47, 169, 224, 0.18)
+  );
+  padding: 1px;
+  border-radius: 1.25rem;
+}
+
+/* ---------- coach cards ---------- */
+.coach-media img {
+  transition:
+    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.8s ease;
+  filter: grayscale(1) contrast(1.05) brightness(0.82);
+}
+
+.coach-card:hover .coach-media img {
+  transform: scale(1.045);
+  filter: grayscale(0.85) contrast(1.06) brightness(0.92);
+}
+
+.coach-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 7, 11, 0.05) 40%,
+    rgba(5, 7, 11, 0.88)
+  );
+}
+
+/* ---------- nav ---------- */
+.kq-nav {
+  transition:
+    background-color 0.5s ease,
+    border-color 0.5s ease,
+    box-shadow 0.5s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.kq-nav.is-scrolled {
+  background: rgba(10, 10, 12, 0.72);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom-color: rgba(148, 190, 220, 0.1);
+  box-shadow: 0 20px 40px -30px rgba(0, 0, 0, 0.9);
+}
+
+.nav-link {
+  @apply text-xs font-medium uppercase;
+  letter-spacing: 0.22em;
+  color: rgba(237, 239, 242, 0.62);
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--kq-text);
+}
+
+/* ---------- form fields ---------- */
+.kq-field {
+  @apply w-full rounded-lg px-4 py-3 text-sm;
+  background: rgba(5, 7, 11, 0.55);
+  border: 1px solid rgba(148, 190, 220, 0.14);
+  color: var(--kq-text);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.kq-field::placeholder {
+  color: rgba(237, 239, 242, 0.32);
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.kq-field:focus {
+  outline: none;
+  border-color: rgba(47, 169, 224, 0.55);
+  box-shadow: 0 0 0 1px rgba(47, 169, 224, 0.25);
+}
+
+select.kq-field {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' stroke='%232FA9E0' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .reveal,
+  .process-stage {
+    opacity: 1;
+    transform: none;
+  }
+
+  .process-line-h,
+  .process-line-v {
+    transform: none;
+  }
+}
